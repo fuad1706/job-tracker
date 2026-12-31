@@ -21,6 +21,7 @@ import {
 interface ApplicationContextType {
   applications: Application[]
   loading: boolean
+  error: string | null
   addApplication: (application: Application) => Promise<void>
   deleteApplication: (id: string) => Promise<void>
   updateApplication: (application: Application) => Promise<void>
@@ -41,6 +42,7 @@ export function ApplicationProvider({
 
   const [applications, setApplications] = useState<Application[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
   // Fetch applications when the authenticated user changes
   useEffect(() => {
@@ -48,26 +50,35 @@ export function ApplicationProvider({
 
     const fetchApplications = async () => {
       setLoading(true)
+      setError(null)
 
       if (!user) {
         setApplications([])
+        setError(null)
         setLoading(false)
+         
         return
       }
 
       try {
-        const data = await getApplications()
+  const data = await getApplications()
 
-        if (active) {
-          setApplications(data)
-        }
-      } catch (error) {
-        console.error('Failed to fetch applications:', error)
-      } finally {
-        if (active) {
-          setLoading(false)
-        }
-      }
+  if (active) {
+    setApplications(data)
+  }
+} catch (error) {
+  console.error('Failed to fetch applications:', error)
+
+  if (active) {
+    setError(
+      'Unable to load your applications. Please refresh and try again.'
+    )
+  }
+} finally {
+  if (active) {
+    setLoading(false)
+  }
+}
     }
 
     fetchApplications()
@@ -118,6 +129,7 @@ export function ApplicationProvider({
       value={{
         applications,
         loading,
+        error,
         addApplication,
         deleteApplication,
         updateApplication,

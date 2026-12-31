@@ -1,8 +1,6 @@
 
 import { useNavigate } from 'react-router-dom'
 import {
-  Search,
-  Bell,
   UserCircle,
   LogOut,
 } from 'lucide-react'
@@ -29,7 +27,7 @@ function Header() {
 
         {/* Welcome Message */}
         <div>
-          <h1 className="text-xl font-bold text-slate-900">
+          <h1 className="text-base font-bold text-slate-900 sm:text-xl">
             Welcome to JobTrack
           </h1>
 
@@ -42,20 +40,20 @@ function Header() {
         <div className="flex items-center gap-3">
 
           {/* Search Button */}
-          <button
+          {/* <button
             className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100"
             aria-label="Search"
           >
             <Search size={20} />
-          </button>
+          </button> */}
 
           {/* Notification Button */}
-          <button
+          {/* <button
             className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100"
             aria-label="Notifications"
           >
             <Bell size={20} />
-          </button>
+          </button> */}
 
           {/* User Information */}
           <div className="hidden items-center gap-2 sm:flex">

@@ -56,16 +56,47 @@ function ApplicationForm({
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
+    const requiredFields = [
+  { value: formData.company, label: 'Company name' },
+  { value: formData.position, label: 'Job position' },
+  { value: formData.location, label: 'Location' },
+]
+
+const emptyField = requiredFields.find(
+  (field) => !field.value.trim()
+)
+
+if (emptyField) {
+  setErrorMessage(`${emptyField.label} is required.`)
+  return
+}
+
+const today = new Date()
+const localToday = new Date(
+  today.getTime() - today.getTimezoneOffset() * 60000
+)
+  .toISOString()
+  .split('T')[0]
+
+if (formData.appliedDate > localToday) {
+  setErrorMessage('Application date cannot be in the future.')
+  return
+}
+
+
     if (isSubmitting) return
 
     setIsSubmitting(true)
     setErrorMessage('')
 
     const updatedApplication: Application = {
-      id: initialApplication?.id ?? crypto.randomUUID(),
-      ...formData,
-    }
-
+  id: initialApplication?.id ?? crypto.randomUUID(),
+  ...formData,
+  company: formData.company.trim(),
+  position: formData.position.trim(),
+  location: formData.location.trim(),
+  notes: formData.notes.trim(),
+}
     try {
       await onSubmit(updatedApplication)
 
@@ -84,7 +115,7 @@ function ApplicationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+      className="w-full min-w-0 space-y-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
     >
 
       {/* Form Heading */}
@@ -108,7 +139,7 @@ function ApplicationForm({
       )}
 
       {/* Company Name */}
-      <div>
+      <div className='grid grid-cols-1 gap-5 sm:grid-cols-2'>
         <label className="mb-2 block text-sm font-medium text-slate-700">
           Company Name
         </label>
@@ -189,6 +220,7 @@ function ApplicationForm({
           name="appliedDate"
           value={formData.appliedDate}
           onChange={handleChange}
+          max={new Date().toISOString().split('T')[0]}
           required
           className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500"
         />
@@ -225,7 +257,7 @@ function ApplicationForm({
           onChange={handleChange}
           placeholder="Add additional information..."
           rows={4}
-          className="w-full resize-none rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500"
+          className="w-full min-w-0 resize-y rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
         />
       </div>
 

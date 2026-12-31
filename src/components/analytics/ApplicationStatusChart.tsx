@@ -7,6 +7,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts'
+import { ChartPie } from 'lucide-react'
 
 import type { Application } from '../../types/application'
 
@@ -52,7 +53,7 @@ function ApplicationStatusChart({
   ]
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6">
+    <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
       <h2 className="text-lg font-semibold text-slate-800">
         Application Status
       </h2>
@@ -62,8 +63,15 @@ function ApplicationStatusChart({
       </p>
 
       {applications.length === 0 ? (
-        <div className="flex h-[300px] items-center justify-center text-sm text-slate-500">
-          No application data available yet.
+        <div className="flex h-[300px] flex-col items-center justify-center text-center">
+          <ChartPie size={40} className="mb-3 text-slate-300" />
+
+          <h3 className="font-medium text-slate-700">No status data yet</h3>
+
+          <p className="mt-2 max-w-xs text-sm text-slate-500">
+            Add your first job application to see how your applications are
+            progressing.
+          </p>
         </div>
       ) : (
         <ResponsiveContainer width="100%" height={300}>
@@ -72,7 +80,7 @@ function ApplicationStatusChart({
               data={chartData}
               cx="50%"
               cy="45%"
-              outerRadius={100}
+              outerRadius="65%"
               dataKey="value"
               nameKey="name"
               label
@@ -86,12 +94,16 @@ function ApplicationStatusChart({
             </Pie>
 
             <Tooltip />
-            <Legend />
+            <Legend
+              verticalAlign="bottom"
+              align="center"
+              wrapperStyle={{ fontSize: "12px" }}
+            />
           </PieChart>
         </ResponsiveContainer>
       )}
     </div>
-  )
+  );
 }
 
 export default ApplicationStatusChart
